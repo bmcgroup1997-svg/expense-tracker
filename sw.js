@@ -1,4 +1,4 @@
-const CACHE = 'expenses-v1';
+const CACHE = 'expenses-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
