@@ -5,16 +5,22 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#263238",
-  "theme_color": "#263238",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
     {
       "name": "Add expense",
-      "short_name": "Add",
+      "short_name": "Expense",
       "url": "./?add=1",
+      "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Add income",
+      "short_name": "Income",
+      "url": "./?income=1",
       "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]
