@@ -9,9 +9,9 @@
 <title>Expenses</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#f3f3ef;--card:#fff;--ink:#15181b;--mut:#6c7378;--line:#e6e6e0;--acc:#0f6b64;--onacc:#fff;--bad:#b3261e;--good:#1d7a4d;--track:#e9ebe8;--c1:#1f6f68;--c2:#cf9a45;--c3:#8aa0c2;--sh:0 1px 2px rgba(20,24,27,.05),0 10px 28px -14px rgba(20,24,27,.14)}
-:root[data-theme=dark]{--bg:#0d1012;--card:#161a1d;--ink:#eceeed;--mut:#8b9399;--line:#252a2e;--acc:#3fb2a6;--onacc:#04201d;--bad:#ef6b62;--good:#4cc38a;--track:#232a2d;--c1:#3fa196;--c2:#d9a755;--c3:#8ea5c9;--sh:none}
-@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0d1012;--card:#161a1d;--ink:#eceeed;--mut:#8b9399;--line:#252a2e;--acc:#3fb2a6;--onacc:#04201d;--bad:#ef6b62;--good:#4cc38a;--track:#232a2d;--c1:#3fa196;--c2:#d9a755;--c3:#8ea5c9;--sh:none}}
+:root{--bg:#f3f3ef;--card:#fff;--ink:#15181b;--mut:#6c7378;--line:#e6e6e0;--acc:#0f6b64;--onacc:#fff;--bad:#b3261e;--good:#1d7a4d;--track:#e9ebe8;--c1:#1f6f68;--c2:#cf9a45;--c3:#8aa0c2;--c4:#7a5ca3;--sh:0 1px 2px rgba(20,24,27,.05),0 10px 28px -14px rgba(20,24,27,.14)}
+:root[data-theme=dark]{--bg:#0d1012;--card:#161a1d;--ink:#eceeed;--mut:#8b9399;--line:#252a2e;--acc:#3fb2a6;--onacc:#04201d;--bad:#ef6b62;--good:#4cc38a;--track:#232a2d;--c1:#3fa196;--c2:#d9a755;--c3:#8ea5c9;--c4:#a58bd0;--sh:none}
+@media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0d1012;--card:#161a1d;--ink:#eceeed;--mut:#8b9399;--line:#252a2e;--acc:#3fb2a6;--onacc:#04201d;--bad:#ef6b62;--good:#4cc38a;--track:#232a2d;--c1:#3fa196;--c2:#d9a755;--c3:#8ea5c9;--c4:#a58bd0;--sh:none}}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -30,20 +30,22 @@ h1{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:6px 0 14px}
 .ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px}
 .ringc b{font-weight:600;letter-spacing:-.02em;margin:5px 0 3px}
 .ringc small{color:var(--mut);font-size:12.5px}
-.neg{color:var(--bad)}.pos{color:var(--good)}
+.neg{color:var(--bad)}.pos{color:var(--good)}.inv{color:var(--c4)}
 .say{text-align:center;color:var(--mut);font-size:14px;line-height:1.45;margin:8px 8px 14px}
-.kv{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -18px}
-.kv>div{padding:12px 18px}.kv>div+div{border-left:1px solid var(--line)}
-.kv b{display:block;font-size:18px;font-weight:600;margin-top:3px}
-.kv small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -18px}
+.kv>div{padding:12px 14px}.kv>div+div{border-left:1px solid var(--line)}
+.kv>div:first-child{padding-left:18px}
+.kv b{display:block;font-size:16px;font-weight:600;margin-top:3px}
 .ph{display:flex;justify-content:space-between;align-items:center;margin:16px 0 4px}
 .lnk{border:0;background:none;color:var(--acc);font-weight:600;font-size:13px;padding:4px 0}
 .pl{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
-.pl:last-child{border:0;padding-bottom:0}
+.pl:last-of-type{border:0;padding-bottom:0}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .pn{flex:1;font-weight:550}.pn small{color:var(--mut);margin-left:6px;font-weight:400}
 .pv{font-weight:600}.pv small{color:var(--mut);font-weight:400}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.acts3{grid-template-columns:repeat(3,1fr)}
+.acts3 .btn{padding:0 6px;font-size:14px}
 .btn{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 18px}
 .btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .btn.bad{color:var(--bad)}
@@ -68,7 +70,7 @@ h1{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:6px 0 14px}
 .ta{font-weight:600;white-space:nowrap}
 .dh{font-size:12px;color:var(--mut);font-weight:600;margin:16px 4px 6px;letter-spacing:.03em}
 .list{padding:4px 16px}
-.sum{display:flex;gap:18px;color:var(--mut);font-size:13px;margin:10px 4px 0}.sum b{color:var(--ink);font-weight:600}
+.sum{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin:10px 4px 0}.sum b{color:var(--ink);font-weight:600}
 .empty{text-align:center;color:var(--mut);padding:36px 10px}
 .inp{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;outline:none}
 .inp:focus{border-color:var(--acc)}
@@ -81,7 +83,7 @@ select.inp{appearance:none}
 .tag.a{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
 .sm{font-size:13px;color:var(--mut)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.three b{display:block;font-size:17px;font-weight:600;margin-top:3px}
+.three b{display:block;font-size:16px;font-weight:600;margin-top:3px}
 .bars{display:flex;align-items:flex-end;gap:4px;height:132px;margin-top:10px}
 .bars.sc{overflow-x:auto}.sc .bc{flex:none;min-width:24px}
 .bc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
@@ -123,6 +125,7 @@ select.inp{appearance:none}
 .keys button:active{background:var(--track)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .nc{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin:6px 0 10px;align-items:center}
+.nc.n1{grid-template-columns:1fr auto}
 .pt{text-align:right;font-weight:600;margin:10px 0}.pt.ok{color:var(--good)}.pt.bad{color:var(--bad)}
 .three.in input{text-align:center}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:14px;white-space:nowrap}
@@ -145,7 +148,7 @@ select.inp{appearance:none}
 <div id="dlgov" class="dov"><div class="dlg" id="dlg"></div></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
-const VERSION='4';
+const VERSION='5';
 const KEY='expense-tracker-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -161,7 +164,12 @@ const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec
 const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const mLabel=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4);
 const fmtD=s=>{const d=pd(s);return d.getDate()+' '+MN[d.getMonth()]};
-const SRC=['Salary','Business','Freelance','Interest','Gift','Other'];
+const INC=['Salary','Business','Freelance','Interest','Gift','Other'];
+const INV=['Stocks','Mutual funds','Fixed deposit','Gold','Crypto','Other'];
+const KT={e:'expense',i:'income',v:'investment'};   /* kind -> category type */
+const KA={e:'expenses',i:'incomes',v:'investments'}; /* kind -> array name */
+const TA={expense:'expenses',income:'incomes',investment:'investments'};
+const TL={expense:'Expenses',income:'Income',investment:'Investment'};
 const PAL=['#1f6f68','#c08a35','#4a6fa5','#a8454f','#6b7f3a','#7a5ca3','#2f7f9a','#b8693a','#667085'];
 const catColor=id=>PAL[(Number(id)||0)%PAL.length];
 const IC={
@@ -177,19 +185,37 @@ const ic=(p,s)=>'<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 2
 
 /* ---------- data ---------- */
 const defCats=[['Food','needs'],['Groceries','needs'],['Transport','needs'],['Bills','needs'],['Rent','needs'],['Health','needs'],['Shopping','wants'],['Entertainment','wants'],['Other','wants']];
-function fresh(){return{expenses:[],incomes:[],categories:defCats.map((c,i)=>({id:i+1,name:c[0],icon:'',group:c[1]})),budgets:[],recurring:[],settings:{openAdd:false,currency:'₹',theme:'auto',lastMode:'bank',shiftDay:0,plan:{needs:50,wants:30,savings:20}},nextId:100}}
+function fresh(){
+ const cats=defCats.map((c,i)=>({id:i+1,name:c[0],icon:'',group:c[1],type:'expense'}))
+  .concat(INC.map((n,i)=>({id:10+i,name:n,icon:'',group:'wants',type:'income'})))
+  .concat(INV.map((n,i)=>({id:20+i,name:n,icon:'',group:'wants',type:'investment'})));
+ return{expenses:[],incomes:[],investments:[],categories:cats,budgets:[],recurring:[],seeded:true,settings:{openAdd:false,currency:'₹',theme:'auto',lastMode:'bank',shiftDay:0,plan:{needs:50,wants:30,savings:20}},nextId:100};
+}
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!db||typeof db!=='object')db=fresh();
 function normalize(){
+ const needSeed=db.seeded===undefined&&Array.isArray(db.categories);
  const f=fresh();
  for(const k in f)if(db[k]===undefined)db[k]=f[k];
  db.settings=Object.assign({},f.settings,db.settings);
  db.settings.plan=Object.assign({},f.settings.plan,db.settings.plan||{});
- db.categories.forEach(c=>{c.group=c.group||'wants'});
+ db.categories.forEach(c=>{c.group=c.group||'wants';c.type=c.type||'expense'});
  let mx=100;
- [db.expenses,db.incomes,db.categories,db.budgets,db.recurring].forEach(a=>a.forEach(x=>{if(x.id>=mx)mx=x.id+1}));
+ [db.expenses,db.incomes,db.investments,db.categories,db.budgets,db.recurring].forEach(a=>a.forEach(x=>{if(x.id>=mx)mx=x.id+1}));
  db.nextId=Math.max(db.nextId||0,mx);
+ if(needSeed){
+  [['income',INC],['investment',INV]].forEach(p=>{
+   if(!db.categories.some(c=>c.type===p[0]))p[1].forEach(n=>db.categories.push({id:db.nextId++,name:n,icon:'',group:'wants',type:p[0]}));
+  });
+ }
+ const incCat=name=>{
+  let c=db.categories.find(x=>x.type==='income'&&x.name===name);
+  if(!c){c={id:db.nextId++,name:name,icon:'',group:'wants',type:'income'};db.categories.push(c)}
+  return c.id;
+ };
+ db.incomes.forEach(i=>{if(i.cat===undefined)i.cat=incCat(i.src||'Other')});
+ db.recurring.forEach(r=>{if(r.kind==='i'&&r.cat===undefined)r.cat=incCat(r.src||'Other')});
 }
 normalize();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
@@ -197,21 +223,24 @@ const uid=()=>db.nextId++;
 const CUR=()=>db.settings.currency||'';
 const fnum=n=>Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const money=n=>(n<0?'−':'')+CUR()+fnum(Math.abs(n));
-const catOf=id=>db.categories.find(c=>c.id==id)||{id:0,name:'Uncategorised',group:'wants'};
+const catOf=id=>db.categories.find(c=>c.id==id)||{id:0,name:'Uncategorised',group:'wants',type:''};
+const catsOf=t=>db.categories.filter(c=>c.type===t);
 const incM=i=>i.for||ym(i.date);
 const sumE=a=>a.reduce((s,x)=>s+x.amount,0);
-const allTx=()=>db.expenses.map(e=>Object.assign({},e,{kind:'e'})).concat(db.incomes.map(i=>Object.assign({},i,{kind:'i'})));
+const allTx=()=>db.expenses.map(e=>Object.assign({},e,{kind:'e'}))
+ .concat(db.incomes.map(i=>Object.assign({},i,{kind:'i'})))
+ .concat(db.investments.map(v=>Object.assign({},v,{kind:'v'})));
 const byNew=(a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id;
 const defFor=d=>{const s=db.settings.shiftDay;return s>0&&pd(d).getDate()>=s?addM(ym(d),1):ym(d)};
 function mcalc(m){
- const ex=db.expenses.filter(e=>ym(e.date)===m),inc=db.incomes.filter(i=>incM(i)===m);
- const income=sumE(inc),spent=sumE(ex);
+ const ex=db.expenses.filter(e=>ym(e.date)===m),inc=db.incomes.filter(i=>incM(i)===m),iv=db.investments.filter(v=>ym(v.date)===m);
+ const income=sumE(inc),spent=sumE(ex),invested=sumE(iv);
  const needs=sumE(ex.filter(e=>catOf(e.cat).group==='needs'));
- return{ex,inc,income,spent,needs,wants:spent-needs,left:income-spent};
+ return{ex,inc,iv,income,spent,invested,needs,wants:spent-needs,left:income-spent-invested};
 }
 
 /* ---------- state ---------- */
-const S={tab:'home',month:ym(today()),f:'all',q:'',period:'month',off:0};
+const S={tab:'home',month:ym(today()),f:'all',q:'',period:'month',off:0,ct:'expense'};
 let setHist=false,sheetOpen=false,E=null,PD=null,BD=null,CD=null;
 
 /* ---------- ui helpers ---------- */
@@ -255,9 +284,9 @@ function ring(parts,size,sw){
  return s+'</svg>';
 }
 function rowH(t,showDate){
- const I=t.kind==='i',c=I?null:catOf(t.cat),col=I?'#2f8f62':catColor(c.id),title=I?t.src:c.name;
- const sub=[showDate?fmtD(t.date):'',t.mode==='cash'?'Cash':'Bank',t.note,I&&t.for&&t.for!==ym(t.date)?'for '+mLabel(t.for):''].filter(Boolean).join(' · ');
- return '<div class="tx" onclick="openEntry(\''+t.kind+'\','+t.id+')">'+tile(title,col)+'<div class="tm"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="ta '+(I?'pos':'')+'">'+(I?'+':'−')+CUR()+fnum(t.amount)+'</div></div>';
+ const K=t.kind,c=catOf(t.cat),col=K==='i'?'#2f8f62':K==='v'?'#7a5ca3':catColor(c.id),title=c.name;
+ const sub=[showDate?fmtD(t.date):'',t.mode==='cash'?'Cash':'Bank',K==='v'?'Investment':'',t.note,K==='i'&&t.for&&t.for!==ym(t.date)?'for '+mLabel(t.for):''].filter(Boolean).join(' · ');
+ return '<div class="tx" onclick="openEntry(\''+K+'\','+t.id+')">'+tile(title,col)+'<div class="tm"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="ta '+(K==='i'?'pos':K==='v'?'inv':'')+'">'+(K==='i'?'+':K==='e'?'−':'')+CUR()+fnum(t.amount)+'</div></div>';
 }
 
 /* ---------- navigation ---------- */
@@ -278,13 +307,13 @@ function render(){
 function insight(m,d){
  const cur=ym(today());
  if(d.income<=0)return d.spent>0?'Add this month’s income to see how much is left.':'Add your income to get started.';
- if(m<cur)return d.left>=0?'Saved '+money(d.left)+' ('+Math.round(d.left/d.income*100)+'% of income).':'Overspent by '+money(-d.left)+'.';
+ if(m<cur)return d.left>=0?'Left over '+money(d.left)+' ('+Math.round(d.left/d.income*100)+'% of income).':'Overspent by '+money(-d.left)+'.';
  if(m>cur)return money(d.left)+' to plan · about '+money(d.left/dim(m))+' a day.';
  if(d.left<0)return 'You are '+money(-d.left)+' over this month’s income.';
  const dd=new Date().getDate(),days=dim(m)-dd+1;
  if(d.left===0)return 'You have used all of this month’s income.';
- const per=d.left/days,proj=d.spent/dd*dim(m);
- if(proj>d.income)return 'At this pace you’ll overspend by '+money(proj-d.income)+'. Aim for '+money(per)+' a day.';
+ const per=d.left/days,avail=d.income-d.invested,proj=d.spent/dd*dim(m);
+ if(proj>avail)return 'At this pace you’ll overspend by '+money(proj-avail)+'. Aim for '+money(per)+' a day.';
  return 'Safe to spend '+money(per)+' a day for '+days+' more days.';
 }
 function quick(){
@@ -300,26 +329,28 @@ function quickAdd(id){
 }
 function vHome(){
  const m=S.month,d=mcalc(m),P=db.settings.plan,over=d.left<0,has=d.income>0;
- const parts=[{v:d.needs,c:'var(--c1)'},{v:d.wants,c:'var(--c2)'},{v:Math.max(d.left,0),c:'var(--c3)'}];
+ const parts=[{v:d.needs,c:'var(--c1)'},{v:d.wants,c:'var(--c2)'},{v:d.invested,c:'var(--c4)'},{v:Math.max(d.left,0),c:'var(--c3)'}];
  let lab,big,sub,cls='';
  if(!has){lab='Spent';big=money(d.spent);sub='No income added'}
  else if(over){lab='Over by';big=money(-d.left);sub='of '+money(d.income)+' income';cls='neg'}
  else{lab='Left to spend';big=money(d.left);sub='of '+money(d.income)+' income'}
  const fs=big.length>10?21:big.length>8?25:30;
  const incoming=db.incomes.filter(i=>incM(i)===m&&ym(i.date)!==m);
- const inNote=incoming.length?'<small>Includes '+money(sumE(incoming))+' received in '+mLabel(ym(incoming[0].date))+'</small>':'';
- const rows=[['Needs',P.needs,d.needs,'var(--c1)',1],['Wants',P.wants,d.wants,'var(--c2)',1],['Savings',P.savings,Math.max(d.left,0),'var(--c3)',0]].map(r=>{
+ const inNote=incoming.length?'<div class="hint" style="text-align:center;margin:10px 0 0">Income includes '+money(sumE(incoming))+' received in '+mLabel(ym(incoming[0].date))+'</div>':'';
+ const sav=d.invested+Math.max(d.left,0);
+ const rows=[['Needs',P.needs,d.needs,'var(--c1)',1],['Wants',P.wants,d.wants,'var(--c2)',1],['Savings',P.savings,sav,'var(--c4)',0]].map(r=>{
   const plan=d.income*r[1]/100,bad=r[4]&&has&&r[2]>plan;
   return '<div class="pl"><i class="dot" style="background:'+r[3]+'"></i><div class="pn">'+r[0]+'<small>'+r[1]+'%</small></div><div class="pv '+(bad?'neg':'')+'">'+money(r[2])+'<small>'+(has?' / '+money(plan):'')+'</small></div></div>';
  }).join('');
+ const svNote=d.invested>0?'<div class="hint" style="margin:8px 0 0">Savings = '+money(d.invested)+' invested + '+money(Math.max(d.left,0))+' unspent</div>':'';
  const q=m===ym(today())?quick():[];
  const recent=allTx().sort(byNew).slice(0,5);
  return '<div class="top">'+mnav()+'<button class="ib" onclick="openSettings()" aria-label="Settings">'+ic(IC.sl,20)+'</button></div>'+
  '<div class="card"><div class="ringw">'+ring(parts,236,15)+'<div class="ringc"><span class="lab">'+lab+'</span><b class="'+cls+'" style="font-size:'+fs+'px">'+esc(big)+'</b><small>'+esc(sub)+'</small></div></div>'+
  '<div class="say">'+esc(insight(m,d))+'</div>'+
- '<div class="kv"><div><span class="lab">Income</span><b>'+money(d.income)+'</b>'+inNote+'</div><div><span class="lab">Spent</span><b>'+money(d.spent)+'</b></div></div>'+
- '<div class="ph" style="margin-top:14px"><span class="lab">Spending plan</span><button class="lnk" onclick="openPlan()">Edit</button></div>'+rows+'</div>'+
- '<div class="acts"><button class="btn" onclick="openEntry(\'i\')">+ Income</button><button class="btn pri" onclick="openEntry(\'e\')">− Expense</button></div>'+
+ '<div class="kv"><div><span class="lab">Income</span><b>'+money(d.income)+'</b></div><div><span class="lab">Spent</span><b>'+money(d.spent)+'</b></div><div><span class="lab">Invested</span><b class="inv">'+money(d.invested)+'</b></div></div>'+inNote+
+ '<div class="ph" style="margin-top:14px"><span class="lab">Spending plan</span><button class="lnk" onclick="openPlan()">Edit</button></div>'+rows+svNote+'</div>'+
+ '<div class="acts acts3"><button class="btn" onclick="openEntry(\'i\')">+ Income</button><button class="btn pri" onclick="openEntry(\'e\')">− Expense</button><button class="btn" onclick="openEntry(\'v\')">↗ Invest</button></div>'+
  (q.length?'<div class="lab" style="margin:4px 4px 6px">Quick add</div><div class="scroll">'+q.map(e=>'<button class="chip" onclick="quickAdd('+e.id+')">'+esc(catOf(e.cat).name)+' '+money(e.amount)+'</button>').join('')+'</div>':'')+
  '<div class="ph"><span class="lab">Recent</span><button class="lnk" onclick="go(\'act\')">See all</button></div>'+
  '<div class="card list">'+(recent.length?recent.map(t=>rowH(t,1)).join(''):'<div class="empty">No entries yet. Tap + to add one.</div>')+'</div>';
@@ -327,7 +358,7 @@ function vHome(){
 
 /* ---------- ACTIVITY ---------- */
 function vAct(){
- const fl=[['all','All'],['e','Expenses'],['i','Income'],['cash','Cash'],['bank','Bank']];
+ const fl=[['all','All'],['e','Expenses'],['i','Income'],['v','Investments'],['cash','Cash'],['bank','Bank']];
  return '<div class="top"><h1 style="margin:0">Activity</h1>'+mnav()+'</div>'+
  '<input class="inp" placeholder="Search" value="'+esc(S.q)+'" oninput="S.q=this.value;drawList()">'+
  '<div class="scroll" style="margin-top:10px">'+fl.map(f=>'<button class="chip '+(S.f===f[0]?'on':'')+'" onclick="S.f=\''+f[0]+'\';render()">'+f[1]+'</button>').join('')+'</div><div id="alist"></div>';
@@ -340,11 +371,11 @@ function dayLabel(s){
 function drawList(){
  let a=allTx().filter(t=>ym(t.date)===S.month);
  const f=S.f;
- if(f==='e'||f==='i')a=a.filter(t=>t.kind===f);else if(f==='cash'||f==='bank')a=a.filter(t=>t.mode===f);
+ if(f==='e'||f==='i'||f==='v')a=a.filter(t=>t.kind===f);else if(f==='cash'||f==='bank')a=a.filter(t=>t.mode===f);
  const q=S.q.trim().toLowerCase();
- if(q)a=a.filter(t=>((t.kind==='i'?t.src:catOf(t.cat).name)+' '+(t.note||'')+' '+t.amount).toLowerCase().includes(q));
+ if(q)a=a.filter(t=>(catOf(t.cat).name+' '+(t.note||'')+' '+t.amount).toLowerCase().includes(q));
  a.sort(byNew);
- let h='<div class="sum"><span>Spent <b>'+money(sumE(a.filter(t=>t.kind==='e')))+'</b></span><span>Income <b>'+money(sumE(a.filter(t=>t.kind==='i')))+'</b></span></div>';
+ let h='<div class="sum"><span>Spent <b>'+money(sumE(a.filter(t=>t.kind==='e')))+'</b></span><span>Income <b>'+money(sumE(a.filter(t=>t.kind==='i')))+'</b></span><span>Invested <b>'+money(sumE(a.filter(t=>t.kind==='v')))+'</b></span></div>';
  if(!a.length)h+='<div class="empty">Nothing here.</div>';
  else{let last='';a.forEach(t=>{if(t.date!==last){if(last)h+='</div>';h+='<div class="dh">'+dayLabel(t.date)+'</div><div class="card list">';last=t.date}h+=rowH(t)});h+='</div>'}
  $('#alist').innerHTML=h;
@@ -362,7 +393,7 @@ function vBud(){
  (items.length?items.map(x=>{
   const b=x.b,p=x.spent/b.amount,left=b.amount-x.spent,dl=x.st==='Active'?diffD(t,b.end)+1:0;
   return '<div class="card" onclick="budSheet('+b.id+')"><div class="bh"><b>'+esc(b.name)+'</b><span class="tag '+(x.st==='Active'?'a':'')+'">'+x.st+'</span></div>'+
-  '<div class="sm" style="margin-top:3px">'+(b.cat?esc(catOf(b.cat).name):'All categories')+' · '+fmtD(b.start)+' – '+fmtD(b.end)+'</div>'+
+  '<div class="sm" style="margin-top:3px">'+(b.cat?esc(catOf(b.cat).name):'All expenses')+' · '+fmtD(b.start)+' – '+fmtD(b.end)+'</div>'+
   '<div class="bar"><i style="width:'+Math.min(100,p*100)+'%;background:'+(p>1?'var(--bad)':'var(--acc)')+'"></i></div>'+
   '<div class="bh sm"><span>'+money(x.spent)+' of '+money(b.amount)+'</span><span class="'+(left<0?'neg':'')+'">'+(left>=0?money(left)+' left':money(-left)+' over')+'</span></div>'+
   (dl&&left>0?'<div class="sm" style="margin-top:4px">'+money(left/dl)+' a day for '+dl+' day'+(dl>1?'s':'')+'</div>':'')+'</div>';
@@ -374,7 +405,7 @@ function budSheet(id){
  sheet(shh(b?'Edit budget':'New budget')+'<div class="sb">'+
  '<div class="lab">Name</div><input class="inp" placeholder="e.g. Trip, Groceries" value="'+esc(BD.name)+'" oninput="BD.name=this.value">'+
  '<div class="lab" style="margin-top:14px">Amount</div><input class="inp" inputmode="decimal" placeholder="0" value="'+esc(BD.amount)+'" oninput="BD.amount=this.value">'+
- '<div class="lab" style="margin-top:14px">Category</div><select class="inp" onchange="BD.cat=this.value?+this.value:null"><option value="">All categories</option>'+db.categories.map(c=>'<option value="'+c.id+'" '+(BD.cat==c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'+
+ '<div class="lab" style="margin-top:14px">Expense category</div><select class="inp" onchange="BD.cat=this.value?+this.value:null"><option value="">All expenses</option>'+catsOf('expense').map(c=>'<option value="'+c.id+'" '+(BD.cat==c.id?'selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>'+
  '<div class="two"><div><div class="lab">Start</div><input class="inp" type="date" value="'+BD.start+'" onchange="BD.start=this.value"></div><div><div class="lab">End</div><input class="inp" type="date" value="'+BD.end+'" onchange="BD.end=this.value"></div></div>'+
  '<button class="btn pri wide" style="margin-top:18px" onclick="saveBud()">Save</button>'+(b?'<button class="btn bad wide" style="margin-top:10px" onclick="delBud('+b.id+')">Delete budget</button>':'')+'</div>');
 }
@@ -406,14 +437,16 @@ function statRange(){
 }
 function vStats(){
  const R=statRange(),p=S.period,t=today();
- const ex=db.expenses.filter(e=>e.date>=R.s&&e.date<=R.e),inc=db.incomes.filter(R.inc);
- const spent=sumE(ex),income=sumE(inc),saved=income-spent;
+ const ex=db.expenses.filter(e=>e.date>=R.s&&e.date<=R.e),inc=db.incomes.filter(R.inc),iv=db.investments.filter(e=>e.date>=R.s&&e.date<=R.e);
+ const spent=sumE(ex),income=sumE(inc),invested=sumE(iv),saved=income-spent;
  let a=R.s,b=R.e;
  if(p==='all'){a=db.expenses.length?db.expenses.map(e=>e.date).sort()[0]:t;b=t}
  if(b>t)b=t;
  const days=a>b?1:diffD(a,b)+1;
  const byC={};ex.forEach(e=>{byC[e.cat]=(byC[e.cat]||0)+e.amount});
  const cats=Object.keys(byC).map(k=>({id:k,v:byC[k]})).sort((x,y)=>y.v-x.v);
+ const byV={};iv.forEach(e=>{byV[e.cat]=(byV[e.cat]||0)+e.amount});
+ const vcats=Object.keys(byV).map(k=>({id:k,v:byV[k]})).sort((x,y)=>y.v-x.v);
  const cash=sumE(ex.filter(e=>e.mode==='cash')),bank=spent-cash;
  let cols=[],pair=false;
  if(p==='week'||p==='month'){
@@ -436,14 +469,15 @@ function vStats(){
  const ps=[['week','Week'],['month','Month'],['year','Year'],['all','All']];
  return '<h1>Stats</h1><div class="seg">'+ps.map(x=>'<button class="'+(p===x[0]?'on':'')+'" onclick="S.period=\''+x[0]+'\';S.off=0;render()">'+x[1]+'</button>').join('')+'</div>'+
  '<div class="top" style="margin:12px 0 10px;justify-content:center">'+(p==='all'?'<b>All time</b>':'<div class="mn"><button onclick="S.off--;render()">'+ic(IC.l,20)+'</button><span style="min-width:150px">'+R.label+'</span><button onclick="S.off++;render()">'+ic(IC.r,20)+'</button></div>')+'</div>'+
- '<div class="card"><div class="three"><div><span class="lab">Income</span><b>'+money(income)+'</b></div><div><span class="lab">Spent</span><b>'+money(spent)+'</b></div><div><span class="lab">Saved</span><b class="'+(saved<0?'neg':'')+'">'+money(saved)+'</b></div></div>'+
- '<div class="sm" style="margin-top:12px">'+(income>0?'Savings rate '+Math.round(saved/income*100)+'% · ':'')+'Average '+money(spent/days)+' a day</div></div>'+
- '<div class="card"><span class="lab">By category</span>'+(cats.length?
+ '<div class="card"><div class="three"><div><span class="lab">Income</span><b>'+money(income)+'</b></div><div><span class="lab">Spent</span><b>'+money(spent)+'</b></div><div><span class="lab">Invested</span><b class="inv">'+money(invested)+'</b></div></div>'+
+ '<div class="sm" style="margin-top:12px">'+(income>0?'Saved '+money(saved)+' ('+Math.round(saved/income*100)+'%, incl. investments) · ':'')+'Average spend '+money(spent/days)+' a day</div></div>'+
+ '<div class="card"><span class="lab">Expenses by category</span>'+(cats.length?
   '<div class="ringw" style="width:190px;height:190px;margin-top:10px">'+ring(cats.map(c=>({v:c.v,c:catColor(c.id)})),190,14)+'<div class="ringc"><small>Total</small><b style="font-size:22px">'+money(spent)+'</b></div></div>'+
   cats.map(c=>'<div class="lg"><i class="dot" style="background:'+catColor(c.id)+'"></i><span class="n">'+esc(catOf(c.id).name)+' <small>'+Math.round(c.v/spent*100)+'%</small></span><b style="font-weight:600">'+money(c.v)+'</b></div>').join('')
   :'<div class="empty">No expenses in this period.</div>')+'</div>'+
+ (vcats.length?'<div class="card"><span class="lab">Investments</span>'+vcats.map(c=>'<div class="lg"><i class="dot" style="background:var(--c4)"></i><span class="n">'+esc(catOf(c.id).name)+' <small>'+Math.round(c.v/invested*100)+'%</small></span><b style="font-weight:600">'+money(c.v)+'</b></div>').join('')+'</div>':'')+
  '<div class="card"><span class="lab">Trend'+(pair?' · income & spent':'')+'</span><div class="bars '+(cols.length>14?'sc':'')+'">'+cols.map(c=>'<div class="bc"><div class="bp">'+(pair?'<i class="bi" style="height:'+h(c.i)+'%"></i>':'')+'<i class="be" style="height:'+h(c.e)+'%"></i></div><span>'+c.l+'</span></div>').join('')+'</div></div>'+
- '<div class="card"><span class="lab">Cash vs Bank</span><div class="split"><i style="width:'+(spent?cash/spent*100:0)+'%;background:var(--c2)"></i><i style="width:'+(spent?bank/spent*100:0)+'%;background:var(--c1)"></i></div>'+
+ '<div class="card"><span class="lab">Cash vs Bank (expenses)</span><div class="split"><i style="width:'+(spent?cash/spent*100:0)+'%;background:var(--c2)"></i><i style="width:'+(spent?bank/spent*100:0)+'%;background:var(--c1)"></i></div>'+
  '<div class="bh sm"><span><i class="dot" style="background:var(--c2);display:inline-block"></i> Cash '+money(cash)+'</span><span><i class="dot" style="background:var(--c1);display:inline-block"></i> Bank '+money(bank)+'</span></div></div>'+
  (top.length?'<div class="card list"><span class="lab" style="display:block;margin:12px 0 2px">Biggest expenses</span>'+top.map(e=>rowH(Object.assign({},e,{kind:'e'}),1)).join('')+'</div>':'');
 }
@@ -457,33 +491,37 @@ function evalExp(str){
  try{const v=expr();if(i!==s.length||!isFinite(v))return null;return Math.round(v*100)/100}catch(e){return null}
 }
 const curVal=()=>E&&E.ex?evalExp(E.ex.replace(/[+−×÷.]+$/,'')):null;
+function defCat(kind){
+ const list=catsOf(KT[kind]),arr=db[KA[kind]],last=arr.length?arr[arr.length-1]:null;
+ if(last&&list.some(c=>c.id==last.cat))return last.cat;
+ return list.length?list[0].id:0;
+}
 function openEntry(kind,id){
- const arr=kind==='i'?db.incomes:db.expenses,r=id?arr.find(x=>x.id===id):null,d=r?r.date:today();
- const lastCat=db.expenses.length?db.expenses[db.expenses.length-1].cat:(db.categories[0]?db.categories[0].id:0);
- E={kind:kind,id:r?r.id:0,ex:r?String(r.amount):'',cat:r?r.cat:lastCat,src:r?r.src:'Salary',mode:r?r.mode:db.settings.lastMode,note:r?(r.note||''):'',date:d,rep:false,rid:r?r.rid:0,
-  for:r?(r.for||ym(d)):defFor(d),touched:!!(r&&r.for&&r.for!==ym(d)),nc:null};
+ const arr=db[KA[kind]],r=id?arr.find(x=>x.id===id):null,d=r?r.date:today();
+ E={kind:kind,id:r?r.id:0,ex:r?String(r.amount):'',cat:r?r.cat:defCat(kind),mode:r?r.mode:db.settings.lastMode,note:r?(r.note||''):'',date:d,rep:false,rid:r?r.rid:0,
+  for:r&&r.for?r.for:defFor(d),touched:!!(r&&r.for&&r.for!==ym(d)),nc:null};
  drawEntry(true);
 }
 function chipH(label,on,fn){return '<button class="chip '+(on?'on':'')+'" onclick="'+fn+'">'+esc(label)+'</button>'}
 function drawEntry(first){
- const old=$('#sh .sb'),sc=old?old.scrollTop:0,I=E.kind==='i',ed=!!E.id;
- let chips;
- if(I){const srcs=SRC.includes(E.src)?SRC:[E.src].concat(SRC);chips=srcs.map(s=>chipH(s,E.src===s,"setE('src','"+s+"')")).join('')}
- else chips=db.categories.map(c=>chipH(c.name,E.cat==c.id,"setE('cat',"+c.id+")")).join('')+'<button class="chip add" onclick="toggleNC()">+ New</button>';
+ const old=$('#sh .sb'),sc=old?old.scrollTop:0,K=E.kind,I=K==='i',ed=!!E.id;
+ const TT={e:'expense',i:'income',v:'investment'};
+ const chips=catsOf(KT[K]).map(c=>chipH(c.name,E.cat==c.id,"setE('cat',"+c.id+")")).join('')+'<button class="chip add" onclick="toggleNC()">+ New</button>';
  const m=ym(E.date),m2=addM(m,1);
- const html=shh(ed?(I?'Edit income':'Edit expense'):(I?'New income':'New expense'))+
- (ed?'':'<div style="padding:0 18px 4px"><div class="seg"><button class="'+(I?'':'on')+'" onclick="setKind(\'e\')">Expense</button><button class="'+(I?'on':'')+'" onclick="setKind(\'i\')">Income</button></div></div>')+
+ const segB=(k,l)=>'<button class="'+(K===k?'on':'')+'" onclick="setKind(\''+k+'\')">'+l+'</button>';
+ const html=shh((ed?'Edit ':'New ')+TT[K])+
+ (ed?'':'<div style="padding:0 18px 4px"><div class="seg">'+segB('e','Expense')+segB('i','Income')+segB('v','Investment')+'</div></div>')+
  '<div class="disp"><div class="ex" id="ex"></div><div class="pv2" id="pv2"></div></div>'+
- '<div class="sb"><div class="lab">'+(I?'Source':'Category')+'</div><div class="chips">'+chips+'</div>'+
- (E.nc?'<div class="nc"><input class="inp" id="ncn" placeholder="Category name" value="'+esc(E.nc.name)+'" oninput="E.nc.name=this.value"><div class="seg" style="width:130px"><button id="ng1" class="'+(E.nc.group==='needs'?'on':'')+'" onclick="ncG(\'needs\')">Need</button><button id="ng2" class="'+(E.nc.group==='wants'?'on':'')+'" onclick="ncG(\'wants\')">Want</button></div><button class="btn pri sm" onclick="addCatInline()">Add</button></div>':'')+
+ '<div class="sb"><div class="lab">'+(I?'Income source':K==='v'?'Invested in':'Category')+'</div><div class="chips">'+chips+'</div>'+
+ (E.nc?'<div class="nc'+(K==='e'?'':' n1')+'"><input class="inp" id="ncn" placeholder="New '+TT[K]+' category" value="'+esc(E.nc.name)+'" oninput="E.nc.name=this.value">'+(K==='e'?'<div class="seg" style="width:130px"><button id="ng1" class="'+(E.nc.group==='needs'?'on':'')+'" onclick="ncG(\'needs\')">Need</button><button id="ng2" class="'+(E.nc.group==='wants'?'on':'')+'" onclick="ncG(\'wants\')">Want</button></div>':'')+'<button class="btn pri sm" onclick="addCatInline()">Add</button></div>':'')+
  (I?'<div class="lab" style="margin-top:12px">Counts for</div><div class="seg" style="margin-top:6px"><button class="'+(E.for===m?'on':'')+'" onclick="setE(\'for\',\''+m+'\')">'+mLabel(m)+'</button><button class="'+(E.for===m2?'on':'')+'" onclick="setE(\'for\',\''+m2+'\')">'+mLabel(m2)+'</button></div><div class="hint">'+(E.for!==m?'Received '+fmtD(E.date)+' · funds '+mLabel(E.for)+'’s spending.':'Funds '+mLabel(E.for)+'’s spending.')+'</div>':'')+
- '<div class="two"><div><div class="lab" style="margin-bottom:6px">'+(I?'Received in':'Paid with')+'</div><div class="seg"><button class="'+(E.mode==='cash'?'on':'')+'" onclick="setE(\'mode\',\'cash\')">Cash</button><button class="'+(E.mode==='bank'?'on':'')+'" onclick="setE(\'mode\',\'bank\')">Bank</button></div></div>'+
+ '<div class="two"><div><div class="lab" style="margin-bottom:6px">'+(I?'Received in':'Paid from')+'</div><div class="seg"><button class="'+(E.mode==='cash'?'on':'')+'" onclick="setE(\'mode\',\'cash\')">Cash</button><button class="'+(E.mode==='bank'?'on':'')+'" onclick="setE(\'mode\',\'bank\')">Bank</button></div></div>'+
  '<div><div class="lab" style="margin-bottom:6px">Date</div><input class="inp" style="height:40px" type="date" value="'+E.date+'" onchange="setDate(this.value)"></div></div>'+
  '<input class="inp" style="margin-top:10px" placeholder="Note (optional)" value="'+esc(E.note)+'" oninput="E.note=this.value">'+
  (!ed?'<label class="chk"><input type="checkbox" '+(E.rep?'checked':'')+' onchange="E.rep=this.checked"> Repeat every month</label>':(E.rid?'<div class="hint">Part of a repeating entry. Stop it in Settings.</div>':''))+
  (ed?'<button class="btn bad wide" style="margin-top:12px" onclick="delEntry()">Delete</button>':'')+'</div>'+
  '<div class="sf"><div class="keys">'+['7','8','9','÷','4','5','6','×','1','2','3','−','.','0','⌫','+'].map(k=>'<button class="'+('÷×−+'.includes(k)?'o':'')+'" onclick="key(\''+k+'\')">'+k+'</button>').join('')+'</div>'+
- '<button class="btn pri wide" id="sv" onclick="saveEntry()">'+(ed?'Save changes':I?'Add income':'Add expense')+'</button></div>';
+ '<button class="btn pri wide" id="sv" onclick="saveEntry()">'+(ed?'Save changes':'Add '+TT[K])+'</button></div>';
  sheet(html,true);
  const nb=$('#sh .sb');if(nb)nb.scrollTop=sc;
  updDisp();
@@ -503,7 +541,7 @@ function key(k){
  else{if(last==='0')s=s.slice(0,-1)+k;else if(last.length>=10)return;else s+=k}
  E.ex=s;updDisp();
 }
-function setKind(k){E.kind=k;drawEntry()}
+function setKind(k){E.kind=k;E.cat=defCat(k);E.nc=null;drawEntry()}
 function setE(k,v){E[k]=v;if(k==='for')E.touched=true;drawEntry()}
 function setDate(v){
  if(!v)return;E.date=v;
@@ -515,27 +553,27 @@ function toggleNC(){E.nc=E.nc?null:{name:'',group:'needs'};drawEntry()}
 function ncG(g){E.nc.group=g;$('#ng1').classList.toggle('on',g==='needs');$('#ng2').classList.toggle('on',g==='wants')}
 function addCatInline(){
  const n=(E.nc.name||'').trim();if(!n){toast('Enter a name');return}
- const c={id:uid(),name:n,icon:'',group:E.nc.group};db.categories.push(c);E.cat=c.id;E.nc=null;save();drawEntry();
+ const c={id:uid(),name:n,icon:'',group:E.kind==='e'?E.nc.group:'wants',type:KT[E.kind]};
+ db.categories.push(c);E.cat=c.id;E.nc=null;save();drawEntry();
 }
 function saveEntry(){
  const v=curVal();if(!(v>0))return;
- const I=E.kind==='i',arr=I?db.incomes:db.expenses;
+ const K=E.kind,I=K==='i',arr=db[KA[K]];
  let rec;
  if(E.id)rec=arr.find(x=>x.id===E.id);else{rec={id:uid()};arr.push(rec)}
- Object.assign(rec,{amount:v,mode:E.mode,note:E.note.trim(),date:E.date});
- if(I){rec.src=E.src;rec.for=E.for}else rec.cat=E.cat;
+ Object.assign(rec,{amount:v,mode:E.mode,note:E.note.trim(),date:E.date,cat:E.cat});
+ if(I)rec.for=E.for;
  db.settings.lastMode=E.mode;
  if(!E.id&&E.rep){
-  const r={id:uid(),kind:E.kind,amount:v,mode:E.mode,note:rec.note,day:pd(E.date).getDate(),last:ym(E.date)};
-  if(I){r.src=E.src;r.fwd=E.for!==ym(E.date)?1:0}else r.cat=E.cat;
+  const r={id:uid(),kind:K,amount:v,mode:E.mode,note:rec.note,day:pd(E.date).getDate(),last:ym(E.date),cat:E.cat};
+  if(I)r.fwd=E.for!==ym(E.date)?1:0;
   db.recurring.push(r);rec.rid=r.id;
  }
  save();closeSheet();render();toast('Saved');
 }
 function delEntry(){
- const I=E.kind==='i',arr=I?db.incomes:db.expenses,id=E.id,rec=arr.find(x=>x.id===id);
+ const K=E.kind,k=KA[K],arr=db[k],id=E.id,rec=arr.find(x=>x.id===id);
  if(!rec)return;
- const k=I?'incomes':'expenses';
  db[k]=arr.filter(x=>x.id!==id);save();closeSheet();render();
  toast('Deleted',()=>{db[k].push(rec);save();render()});
 }
@@ -544,7 +582,7 @@ function delEntry(){
 function openPlan(){PD=Object.assign({},db.settings.plan);sheet(planHTML());updPT()}
 function planHTML(){
  const pr=[[50,30,20],[60,20,20],[70,20,10],[40,30,30]];
- return shh('Spending plan')+'<div class="sb"><div class="hint">Choose how each month’s income is split. Needs are things you must pay, wants are optional, savings is what stays.</div>'+
+ return shh('Spending plan')+'<div class="sb"><div class="hint">Choose how each month’s income is split. Needs are things you must pay, wants are optional, savings is what stays or gets invested.</div>'+
  '<div class="chips">'+pr.map(p=>'<button class="chip" onclick="pset('+p.join(',')+')">'+p.join(' / ')+'</button>').join('')+'</div>'+
  '<div class="three in" style="margin-top:8px">'+[['needs','Needs %'],['wants','Wants %'],['savings','Savings %']].map(x=>'<div><div class="lab" style="text-align:center;margin-bottom:6px">'+x[1]+'</div><input class="inp" inputmode="numeric" value="'+PD[x[0]]+'" oninput="pin(\''+x[0]+'\',this.value)"></div>').join('')+'</div>'+
  '<div class="pt" id="pt"></div><button class="btn pri wide" id="psv" onclick="savePlan()">Save plan</button></div>';
@@ -557,13 +595,17 @@ function savePlan(){db.settings.plan=Object.assign({},PD);save();closeSheet();re
 /* ---------- SETTINGS ---------- */
 function vSet(){
  const s=db.settings,P=s.plan;
+ const CT=[['income','Income'],['expense','Expenses'],['investment','Investment']];
+ const list=catsOf(S.ct);
  return '<div class="top"><button class="ib" onclick="history.back()">'+ic(IC.l,20)+'</button><b style="font-size:17px">Settings</b><span style="width:40px"></span></div>'+
+ '<div class="sec">Categories</div><div class="card"><div class="seg">'+CT.map(x=>'<button class="'+(S.ct===x[0]?'on':'')+'" onclick="S.ct=\''+x[0]+'\';render()">'+x[1]+'</button>').join('')+'</div>'+
+ '<div class="hint">Add your own '+TL[S.ct].toLowerCase()+' sub-categories. Tap one to rename or delete it.</div>'+
+ (list.length?list.map(c=>'<div class="set" onclick="catSheet('+c.id+')"><span style="display:flex;align-items:center;gap:10px">'+tile(c.name,S.ct==='income'?'#2f8f62':S.ct==='investment'?'#7a5ca3':catColor(c.id),30)+esc(c.name)+'</span>'+(S.ct==='expense'?'<span class="tag">'+(c.group==='needs'?'Need':'Want')+'</span>':'')+'</div>').join(''):'<div class="empty" style="padding:18px">No sub-categories yet.</div>')+
+ '<div class="set"><button class="lnk" onclick="catSheet(0,\''+S.ct+'\')">+ Add '+TL[S.ct].toLowerCase()+' category</button></div></div>'+
  '<div class="sec">Income month</div><div class="card"><div class="hint" style="margin-top:0">If your salary arrives at month end and you spend it next month, set this. Income received on or after this day counts for the following month. You can still change it on each entry.</div>'+
  '<div class="set"><span>Counts for next month from</span><select class="inp" onchange="setSet(\'shiftDay\',+this.value)">'+[[0,'Off'],[15,'15th'],[20,'20th'],[22,'22nd'],[25,'25th'],[28,'28th'],[30,'30th']].map(o=>'<option value="'+o[0]+'" '+(s.shiftDay==o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div></div>'+
  '<div class="sec">Plan</div><div class="card"><div class="set" onclick="openPlan()"><span>Spending plan</span><b style="font-weight:600">'+P.needs+' / '+P.wants+' / '+P.savings+'</b></div></div>'+
- '<div class="sec">Categories</div><div class="card">'+db.categories.map(c=>'<div class="set" onclick="catSheet('+c.id+')"><span style="display:flex;align-items:center;gap:10px">'+tile(c.name,catColor(c.id),30)+esc(c.name)+'</span><span class="tag">'+(c.group==='needs'?'Need':'Want')+'</span></div>').join('')+
- '<div class="set"><button class="lnk" onclick="catSheet()">+ Add category</button></div></div>'+
- (db.recurring.length?'<div class="sec">Repeating monthly</div><div class="card">'+db.recurring.map(r=>'<div class="set"><div class="tm"><b style="font-weight:550">'+esc(r.kind==='i'?r.src:catOf(r.cat).name)+' · '+money(r.amount)+'</b><small>'+(r.kind==='i'?'Income':'Expense')+' · day '+r.day+(r.fwd?' · counts for next month':'')+'</small></div><button class="btn sm bad" onclick="stopRec('+r.id+')">Stop</button></div>').join('')+'</div>':'')+
+ (db.recurring.length?'<div class="sec">Repeating monthly</div><div class="card">'+db.recurring.map(r=>'<div class="set"><div class="tm"><b style="font-weight:550">'+esc(catOf(r.cat).name)+' · '+money(r.amount)+'</b><small>'+(r.kind==='i'?'Income':r.kind==='v'?'Investment':'Expense')+' · day '+r.day+(r.fwd?' · counts for next month':'')+'</small></div><button class="btn sm bad" onclick="stopRec('+r.id+')">Stop</button></div>').join('')+'</div>':'')+
  '<div class="sec">Appearance</div><div class="card">'+
  '<div class="set"><span>Theme</span><select class="inp" onchange="setSet(\'theme\',this.value)">'+['auto','light','dark'].map(t=>'<option '+(s.theme===t?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'+
  '<div class="set"><span>Currency symbol</span><input class="inp" type="text" maxlength="3" style="width:80px;text-align:center" value="'+esc(s.currency)+'" onchange="setSet(\'currency\',this.value)"></div>'+
@@ -577,23 +619,24 @@ function vSet(){
 function setSet(k,v){db.settings[k]=v;save();applyTheme();render()}
 function applyTheme(){document.documentElement.dataset.theme=db.settings.theme||'auto'}
 function stopRec(id){db.recurring=db.recurring.filter(r=>r.id!==id);save();render();toast('Stopped repeating')}
-function catSheet(id){
+function catSheet(id,type){
  const c=id?db.categories.find(x=>x.id===id):null;
- CD={id:id||0,name:c?c.name:'',group:c?c.group:'needs'};
- sheet(shh(c?'Edit category':'New category')+'<div class="sb"><div class="lab">Name</div><input class="inp" value="'+esc(CD.name)+'" oninput="CD.name=this.value">'+
- '<div class="lab" style="margin:14px 0 6px">Type</div><div class="seg"><button id="cg1" class="'+(CD.group==='needs'?'on':'')+'" onclick="cdG(\'needs\')">Need</button><button id="cg2" class="'+(CD.group==='wants'?'on':'')+'" onclick="cdG(\'wants\')">Want</button></div>'+
+ CD={id:id||0,name:c?c.name:'',group:c?c.group:'needs',type:c?c.type:(type||'expense')};
+ const isE=CD.type==='expense';
+ sheet(shh((c?'Edit ':'New ')+CD.type+' category')+'<div class="sb"><div class="lab">Name</div><input class="inp" placeholder="'+(isE?'e.g. Rent':CD.type==='income'?'e.g. Rental income':'e.g. Gold')+'" value="'+esc(CD.name)+'" oninput="CD.name=this.value">'+
+ (isE?'<div class="lab" style="margin:14px 0 6px">Type</div><div class="seg"><button id="cg1" class="'+(CD.group==='needs'?'on':'')+'" onclick="cdG(\'needs\')">Need</button><button id="cg2" class="'+(CD.group==='wants'?'on':'')+'" onclick="cdG(\'wants\')">Want</button></div>':'')+
  '<button class="btn pri wide" style="margin-top:18px" onclick="saveCat()">Save</button>'+(c?'<button class="btn bad wide" style="margin-top:10px" onclick="delCat('+c.id+')">Delete category</button>':'')+'</div>');
 }
 function cdG(g){CD.group=g;$('#cg1').classList.toggle('on',g==='needs');$('#cg2').classList.toggle('on',g==='wants')}
 function saveCat(){
  const n=(CD.name||'').trim();if(!n){toast('Enter a name');return}
  if(CD.id){const c=db.categories.find(x=>x.id===CD.id);c.name=n;c.group=CD.group}
- else db.categories.push({id:uid(),name:n,icon:'',group:CD.group});
+ else db.categories.push({id:uid(),name:n,icon:'',group:CD.type==='expense'?CD.group:'wants',type:CD.type});
  save();closeSheet();render();
 }
 function delCat(id){
  const c=db.categories.find(x=>x.id===id);if(!c)return;
- const n=db.expenses.filter(e=>e.cat==id).length;
+ const n=db[TA[c.type]||'expenses'].filter(e=>e.cat==id).length;
  ask('Delete "'+c.name+'"?',
   n?n+(n>1?' entries':' entry')+' will show as Uncategorised.':'This category will be removed.',
   'Delete',
@@ -606,8 +649,8 @@ function dl(name,text,type){
 }
 function exportJSON(){dl('expenses-backup-'+today()+'.json',JSON.stringify(db,null,1),'application/json')}
 function exportCSV(){
- const rows=[['Date','Type','Category/Source','Amount','Mode','Note','Counts for']];
- allTx().sort(byNew).forEach(t=>rows.push([t.date,t.kind==='i'?'Income':'Expense',t.kind==='i'?t.src:catOf(t.cat).name,t.amount,t.mode,t.note||'',t.kind==='i'?incM(t):ym(t.date)]));
+ const rows=[['Date','Type','Category','Amount','Mode','Note','Counts for']];
+ allTx().sort(byNew).forEach(t=>rows.push([t.date,t.kind==='i'?'Income':t.kind==='v'?'Investment':'Expense',catOf(t.cat).name,t.amount,t.mode,t.note||'',t.kind==='i'?incM(t):ym(t.date)]));
  dl('expenses-'+today()+'.csv',rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv');
 }
 $('#file').addEventListener('change',e=>{
@@ -635,9 +678,9 @@ function runRecurring(){
   while(m<=cm){
    const date=m+'-'+pad(Math.min(r.day,dim(m)));
    if(date>t)break;
-   const rec={id:uid(),amount:r.amount,mode:r.mode,note:r.note||'',date:date,rid:r.id};
-   if(r.kind==='i'){rec.src=r.src;rec.for=r.fwd?addM(m,1):m;db.incomes.push(rec)}
-   else{rec.cat=r.cat;db.expenses.push(rec)}
+   const rec={id:uid(),amount:r.amount,mode:r.mode,note:r.note||'',date:date,rid:r.id,cat:r.cat};
+   if(r.kind==='i')rec.for=r.fwd?addM(m,1):m;
+   db[KA[r.kind]||'expenses'].push(rec);
    r.last=m;ch=true;m=addM(m,1);
   }
  });
@@ -645,7 +688,7 @@ function runRecurring(){
 }
 
 /* ---------- start ---------- */
-applyTheme();buildNav();runRecurring();render();
+applyTheme();save();buildNav();runRecurring();render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (function(){
  const q=new URLSearchParams(location.search);
