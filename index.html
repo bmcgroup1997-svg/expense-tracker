@@ -98,13 +98,11 @@ select.inp{appearance:none}
 .sec{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:20px 4px 8px}
 .chk{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px}
 .chk input{width:20px;height:20px;accent-color:var(--acc)}
-/* nav */
 #nav{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 #nav .in{display:flex;align-items:center;width:100%;max-width:520px;height:62px}
 #nav button.t{flex:1;border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:550}
 #nav button.t.on{color:var(--acc)}
 .fab{width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:var(--onacc);display:grid;place-items:center;margin:0 8px;transform:translateY(-12px);box-shadow:0 8px 20px -6px rgba(15,107,100,.55)}
-/* sheet */
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.2s;z-index:10}
 .ov.on{opacity:1;pointer-events:auto}
 .sh{position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;background:var(--bg);border-radius:26px 26px 0 0;transform:translateY(105%);transition:transform .25s;z-index:11;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
@@ -130,7 +128,6 @@ select.inp{appearance:none}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:14px;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{border:0;background:none;color:var(--c2);font-weight:700}
-/* in-app dialog */
 .dov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30}
 .dov.on{opacity:1;pointer-events:auto}
 .dlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px 20px 16px;width:100%;max-width:340px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
@@ -148,6 +145,7 @@ select.inp{appearance:none}
 <div id="dlgov" class="dov"><div class="dlg" id="dlg"></div></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
+const VERSION='4';
 const KEY='expense-tracker-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -573,7 +571,8 @@ function vSet(){
  '<div class="sec">Backup</div><div class="card"><div class="hint" style="margin-top:0">Data is stored only on this phone. Export a backup now and then, and keep the file private.</div>'+
  '<div class="acts" style="margin:10px 0 0"><button class="btn" onclick="exportJSON()">Export JSON</button><button class="btn" onclick="exportCSV()">Export CSV</button></div>'+
  '<button class="btn wide" style="margin-top:10px" onclick="$(\'#file\').click()">Import JSON</button>'+
- '<button class="btn bad wide" style="margin-top:10px" onclick="eraseAll()">Erase all data</button></div>';
+ '<button class="btn bad wide" style="margin-top:10px" onclick="eraseAll()">Erase all data</button></div>'+
+ '<div class="hint" style="text-align:center;margin:18px 0">Version '+VERSION+'</div>';
 }
 function setSet(k,v){db.settings[k]=v;save();applyTheme();render()}
 function applyTheme(){document.documentElement.dataset.theme=db.settings.theme||'auto'}
