@@ -47,6 +47,7 @@ h1{font-size:26px;font-weight:650;letter-spacing:-.02em;margin:6px 0 14px}
 .btn{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 18px}
 .btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .btn.bad{color:var(--bad)}
+.btn.del{background:var(--bad);border-color:var(--bad);color:#fff}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.4}
 .btn.sm{height:40px;border-radius:12px;font-size:14px}
@@ -129,6 +130,13 @@ select.inp{appearance:none}
 #toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;display:flex;gap:14px;align-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:20;font-size:14px;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #toast button{border:0;background:none;color:var(--c2);font-weight:700}
+/* in-app dialog */
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:30}
+.dov.on{opacity:1;pointer-events:auto}
+.dlg{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:22px 20px 16px;width:100%;max-width:340px;box-shadow:0 24px 60px -12px rgba(0,0,0,.45)}
+.dlg b{display:block;font-size:17px;font-weight:650;margin-bottom:6px}
+.dlg p{margin:0 0 18px;color:var(--mut);font-size:14.5px;line-height:1.45}
+.dlg .r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 </style>
 </head>
 <body>
@@ -137,6 +145,7 @@ select.inp{appearance:none}
 <div id="ov" class="ov" onclick="closeSheet()"></div>
 <div id="sh" class="sh"></div>
 <div id="toast"></div>
+<div id="dlgov" class="dov"><div class="dlg" id="dlg"></div></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 const KEY='expense-tracker-v1';
@@ -214,6 +223,14 @@ function toast(msg,undo){
  if(undo)$('#ub').onclick=()=>{undo();t.classList.remove('on')};
  clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),undo?5000:2200);
 }
+function ask(title,msg,okText,fn,danger){
+ const ov=$('#dlgov'),close=()=>ov.classList.remove('on');
+ $('#dlg').innerHTML='<b>'+esc(title)+'</b><p>'+esc(msg)+'</p><div class="r"><button class="btn" id="dn">Cancel</button><button class="btn '+(danger?'del':'pri')+'" id="dy">'+esc(okText)+'</button></div>';
+ ov.classList.add('on');
+ ov.onclick=e=>{if(e.target===ov)close()};
+ $('#dn').onclick=close;
+ $('#dy').onclick=()=>{close();fn()};
+}
 function sheet(html,tall){
  $('#sh').className='sh on'+(tall?' tall':'');$('#sh').innerHTML=html;$('#ov').classList.add('on');
  if(!sheetOpen){history.pushState({sh:1},'');sheetOpen=true}
@@ -225,7 +242,7 @@ window.addEventListener('popstate',()=>{
  if(sheetOpen){hideSheet();return}
  if(S.tab==='more'){S.tab='home';setHist=false;render()}else setHist=false;
 });
-const tile=(name,col)=>'<span class="tile" style="color:'+col+';background:'+col+'1f">'+esc((name||'•').trim().charAt(0).toUpperCase())+'</span>';
+const tile=(name,col,sz)=>'<span class="tile" style="color:'+col+';background:'+col+'1f'+(sz?';width:'+sz+'px;height:'+sz+'px;border-radius:9px;font-size:13px':'')+'">'+esc((name||'•').trim().charAt(0).toUpperCase())+'</span>';
 const mnav=()=>'<div class="mn"><button onclick="shM(-1)">'+ic(IC.l,20)+'</button><span>'+mLabel(S.month)+'</span><button onclick="shM(1)">'+ic(IC.r,20)+'</button></div>';
 function shM(n){S.month=addM(S.month,n);render()}
 function ring(parts,size,sw){
@@ -400,7 +417,6 @@ function vStats(){
  const byC={};ex.forEach(e=>{byC[e.cat]=(byC[e.cat]||0)+e.amount});
  const cats=Object.keys(byC).map(k=>({id:k,v:byC[k]})).sort((x,y)=>y.v-x.v);
  const cash=sumE(ex.filter(e=>e.mode==='cash')),bank=spent-cash;
- /* trend */
  let cols=[],pair=false;
  if(p==='week'||p==='month'){
   for(let d=pd(R.s);ymd(d)<=R.e;d.setDate(d.getDate()+1)){
@@ -527,7 +543,7 @@ function delEntry(){
 }
 
 /* ---------- PLAN ---------- */
-function openPlan(){PD=Object.assign({},db.settings.plan);sheet(planHTML())}
+function openPlan(){PD=Object.assign({},db.settings.plan);sheet(planHTML());updPT()}
 function planHTML(){
  const pr=[[50,30,20],[60,20,20],[70,20,10],[40,30,30]];
  return shh('Spending plan')+'<div class="sb"><div class="hint">Choose how each month’s income is split. Needs are things you must pay, wants are optional, savings is what stays.</div>'+
@@ -539,8 +555,6 @@ function pset(a,b,c){PD={needs:a,wants:b,savings:c};$('#sh').innerHTML=planHTML(
 function pin(k,v){PD[k]=Math.max(0,Math.min(100,Math.round(+v)||0));updPT()}
 function updPT(){const t=PD.needs+PD.wants+PD.savings;$('#pt').textContent='Total '+t+'%';$('#pt').className='pt '+(t===100?'ok':'bad');$('#psv').disabled=t!==100}
 function savePlan(){db.settings.plan=Object.assign({},PD);save();closeSheet();render()}
-setTimeout(()=>{},0);
-const _op=openPlan;openPlan=function(){_op();updPT()};
 
 /* ---------- SETTINGS ---------- */
 function vSet(){
@@ -549,7 +563,7 @@ function vSet(){
  '<div class="sec">Income month</div><div class="card"><div class="hint" style="margin-top:0">If your salary arrives at month end and you spend it next month, set this. Income received on or after this day counts for the following month. You can still change it on each entry.</div>'+
  '<div class="set"><span>Counts for next month from</span><select class="inp" onchange="setSet(\'shiftDay\',+this.value)">'+[[0,'Off'],[15,'15th'],[20,'20th'],[22,'22nd'],[25,'25th'],[28,'28th'],[30,'30th']].map(o=>'<option value="'+o[0]+'" '+(s.shiftDay==o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div></div>'+
  '<div class="sec">Plan</div><div class="card"><div class="set" onclick="openPlan()"><span>Spending plan</span><b style="font-weight:600">'+P.needs+' / '+P.wants+' / '+P.savings+'</b></div></div>'+
- '<div class="sec">Categories</div><div class="card">'+db.categories.map(c=>'<div class="set" onclick="catSheet('+c.id+')"><span style="display:flex;align-items:center;gap:10px">'+tile(c.name,catColor(c.id)).replace('class="tile"','class="tile" data-s style="width:30px;height:30px;border-radius:9px;font-size:13px;').replace('style="color','color').replace('data-s style="width:30px;height:30px;border-radius:9px;font-size:13px;color','style="width:30px;height:30px;border-radius:9px;font-size:13px;color')+esc(c.name)+'</span><span class="tag">'+(c.group==='needs'?'Need':'Want')+'</span></div>').join('')+
+ '<div class="sec">Categories</div><div class="card">'+db.categories.map(c=>'<div class="set" onclick="catSheet('+c.id+')"><span style="display:flex;align-items:center;gap:10px">'+tile(c.name,catColor(c.id),30)+esc(c.name)+'</span><span class="tag">'+(c.group==='needs'?'Need':'Want')+'</span></div>').join('')+
  '<div class="set"><button class="lnk" onclick="catSheet()">+ Add category</button></div></div>'+
  (db.recurring.length?'<div class="sec">Repeating monthly</div><div class="card">'+db.recurring.map(r=>'<div class="set"><div class="tm"><b style="font-weight:550">'+esc(r.kind==='i'?r.src:catOf(r.cat).name)+' · '+money(r.amount)+'</b><small>'+(r.kind==='i'?'Income':'Expense')+' · day '+r.day+(r.fwd?' · counts for next month':'')+'</small></div><button class="btn sm bad" onclick="stopRec('+r.id+')">Stop</button></div>').join('')+'</div>':'')+
  '<div class="sec">Appearance</div><div class="card">'+
@@ -579,8 +593,13 @@ function saveCat(){
  save();closeSheet();render();
 }
 function delCat(id){
- if(!confirm('Delete this category? Existing entries will show as Uncategorised.'))return;
- db.categories=db.categories.filter(c=>c.id!==id);save();closeSheet();render();
+ const c=db.categories.find(x=>x.id===id);if(!c)return;
+ const n=db.expenses.filter(e=>e.cat==id).length;
+ ask('Delete "'+c.name+'"?',
+  n?n+(n>1?' entries':' entry')+' will show as Uncategorised.':'This category will be removed.',
+  'Delete',
+  ()=>{db.categories=db.categories.filter(x=>x.id!==id);save();closeSheet();render();toast('Category deleted')},
+  true);
 }
 function dl(name,text,type){
  const u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement('a');
@@ -596,18 +615,17 @@ $('#file').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;
  const r=new FileReader();
  r.onload=()=>{
-  try{
-   const j=JSON.parse(r.result);if(!Array.isArray(j.expenses))throw 0;
-   if(!confirm('Replace all current data with this backup?'))return;
-   db=j;normalize();save();applyTheme();render();toast('Backup imported');
-  }catch(x){toast('Not a valid backup file')}
+  let j;
+  try{j=JSON.parse(r.result);if(!Array.isArray(j.expenses))throw 0}
+  catch(x){toast('Not a valid backup file');return}
+  ask('Replace current data?','Everything on this phone will be replaced by the backup file.','Replace',
+   ()=>{db=j;normalize();save();applyTheme();render();toast('Backup imported')},true);
  };
  r.readAsText(f);e.target.value='';
 });
 function eraseAll(){
- if(!confirm('Erase ALL data on this phone? This cannot be undone.'))return;
- if(!confirm('Really erase everything?'))return;
- db=fresh();normalize();save();applyTheme();render();toast('All data erased');
+ ask('Erase all data?','All entries, budgets and categories on this phone will be deleted. This cannot be undone.','Erase everything',
+  ()=>{db=fresh();normalize();save();applyTheme();render();toast('All data erased')},true);
 }
 
 /* ---------- recurring ---------- */
